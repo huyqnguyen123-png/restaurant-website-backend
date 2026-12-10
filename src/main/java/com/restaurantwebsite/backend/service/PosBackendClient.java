@@ -15,10 +15,16 @@ public class PosBackendClient {
 
     private final RestClient restClient;
 
-    public PosBackendClient(@Value("${pos.backend.url}") String posBackendUrl) {
-        this.restClient = RestClient.builder()
-                .baseUrl(posBackendUrl)
-                .build();
+    public PosBackendClient(
+            @Value("${pos.backend.url}") String posBackendUrl,
+            @Value("${POS_API_KEY:}") String posApiKey) {
+        RestClient.Builder builder = RestClient.builder().baseUrl(posBackendUrl);
+        // pos-backend rejects requests without this header once its own
+        // POS_API_KEY is set — both services must use the same value.
+        if (!posApiKey.isBlank()) {
+            builder.defaultHeader("X-API-Key", posApiKey);
+        }
+        this.restClient = builder.build();
     }
 
     public List<PosMenuItemDto> getAllMenuItems() {
