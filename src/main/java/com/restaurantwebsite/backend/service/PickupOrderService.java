@@ -73,8 +73,13 @@ public class PickupOrderService {
 
     private void pushToPos(PickupOrder order) {
         try {
-            Long posOrderId = posBackendClient.createOrder(
-                    new PosCreateOrderRequest("TAKEAWAY", order.getCustomerName()));
+            Long posOrderId = posBackendClient.createOrder(new PosCreateOrderRequest(
+                    "TAKEAWAY",
+                    order.getCustomerName(),
+                    order.getPickupTime() != null ? order.getPickupTime().toString() : null,
+                    order.getPhone(),
+                    order.getNotes()
+            ));
 
             for (PickupOrderItem item : order.getItems()) {
                 posBackendClient.addOrderItem(posOrderId, new PosAddOrderItemRequest(
