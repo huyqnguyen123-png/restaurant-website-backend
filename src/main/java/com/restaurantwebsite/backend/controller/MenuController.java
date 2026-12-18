@@ -4,26 +4,32 @@ import com.restaurantwebsite.backend.dto.*;
 import com.restaurantwebsite.backend.service.MenuService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
 public class MenuController {
 
+    // Browsers may reuse the menu for 5 minutes instead of downloading it on
+    // every page change. Menu edits therefore show up within 5 minutes.
+    static final CacheControl PUBLIC_CACHE = CacheControl.maxAge(Duration.ofMinutes(5)).cachePublic();
+
     private final MenuService menuService;
 
     @GetMapping("/api/menu")
     public ResponseEntity<List<MenuItemResponse>> getPublicMenu() {
-        return ResponseEntity.ok(menuService.getPublicMenu());
+        return ResponseEntity.ok().cacheControl(PUBLIC_CACHE).body(menuService.getPublicMenu());
     }
 
     @GetMapping("/api/menu/{id}")
     public ResponseEntity<MenuItemResponse> getPublicMenuItemById(@PathVariable Long id) {
-        return ResponseEntity.ok(menuService.getPublicMenuItemById(id));
+        return ResponseEntity.ok().cacheControl(PUBLIC_CACHE).body(menuService.getPublicMenuItemById(id));
     }
 
     @GetMapping("/api/admin/menu")

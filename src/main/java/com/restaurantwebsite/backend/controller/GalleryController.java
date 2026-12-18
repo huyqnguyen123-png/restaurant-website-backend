@@ -22,7 +22,7 @@ public class GalleryController {
     @GetMapping
     public ResponseEntity<List<GalleryImageResponse>> getAll(
             @RequestParam(required = false) GalleryCategory category) {
-        return ResponseEntity.ok(galleryService.getAll(category));
+        return ResponseEntity.ok().cacheControl(MenuController.PUBLIC_CACHE).body(galleryService.getAll(category));
     }
 
     @PostMapping
