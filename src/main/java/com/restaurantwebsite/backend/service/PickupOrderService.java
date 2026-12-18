@@ -28,7 +28,7 @@ public class PickupOrderService {
 
     public PickupOrderResponse create(CreatePickupOrderRequest request) {
         if (BusinessHours.isPickupTimeTooSoon(request.getPickupTime())) {
-            throw new IllegalArgumentException("Pickup time must be at least 20 minutes from now.");
+            throw new IllegalArgumentException("Pickup time must be at least 30 minutes from now.");
         }
         if (!BusinessHours.isValidPickupTime(request.getPickupTime())) {
             throw new IllegalArgumentException(
@@ -78,7 +78,8 @@ public class PickupOrderService {
                     order.getCustomerName(),
                     order.getPickupTime() != null ? order.getPickupTime().toString() : null,
                     order.getPhone(),
-                    order.getNotes()
+                    order.getNotes(),
+                    true
             ));
 
             for (PickupOrderItem item : order.getItems()) {

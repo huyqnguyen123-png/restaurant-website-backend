@@ -18,7 +18,7 @@ public class BusinessHours {
     }
 
     private static final int RESERVATION_CLOSING_BUFFER_MINUTES = 30;
-    private static final int PICKUP_MIN_LEAD_MINUTES = 20;
+    private static final int PICKUP_MIN_LEAD_MINUTES = 30;
     private static final int PICKUP_CLOSING_BUFFER_MINUTES = 15;
 
     private static final Map<DayOfWeek, List<Shift>> SHIFTS = Map.of(

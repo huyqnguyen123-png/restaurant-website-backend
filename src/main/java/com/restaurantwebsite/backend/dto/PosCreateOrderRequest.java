@@ -14,4 +14,7 @@ public class PosCreateOrderRequest {
     private String pickupTime;
     private String customerPhone;
     private String notes;
+    // Tells the POS this order came from the website, so the app highlights
+    // it until staff confirm it and notifies the devices.
+    private Boolean fromWebsite;
 }
