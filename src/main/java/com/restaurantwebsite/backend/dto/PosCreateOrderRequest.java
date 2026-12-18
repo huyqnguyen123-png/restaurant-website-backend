@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,4 +19,8 @@ public class PosCreateOrderRequest {
     // Tells the POS this order came from the website, so the app highlights
     // it until staff confirm it and notifies the devices.
     private Boolean fromWebsite;
+    // Lets pos-backend recognise a retry and return the existing order.
+    private String externalRef;
+    // Created together with the order in one transaction on pos-backend.
+    private List<PosAddOrderItemRequest> items;
 }

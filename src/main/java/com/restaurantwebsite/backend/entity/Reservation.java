@@ -39,6 +39,17 @@ public class Reservation {
     @Column(updatable = false)
     private LocalDateTime createdAt;
 
+    // Whether this record has reached the POS app. NULL for records created
+    // before this column existed (those were already pushed once), PENDING
+    // until the POS backend accepts it, then SYNCED — or FAILED if it still
+    // could not be delivered after a day of retries.
+    @Enumerated(EnumType.STRING)
+    @Column(name = "pos_sync_status", length = 20)
+    private PosSyncStatus posSyncStatus;
+
+    @Column(name = "pos_sync_error", length = 500)
+    private String posSyncError;
+
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();

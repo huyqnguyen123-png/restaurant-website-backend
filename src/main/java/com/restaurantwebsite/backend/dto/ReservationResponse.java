@@ -20,4 +20,5 @@ public class ReservationResponse {
     private int partySize;
     private String notes;
     private LocalDateTime createdAt;
+    private String posSyncStatus;
 }

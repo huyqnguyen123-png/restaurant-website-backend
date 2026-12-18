@@ -17,4 +17,6 @@ public class PosCreateReservationRequest {
     private LocalTime reservationTime;
     private int partySize;
     private String notes;
+    // Lets pos-backend recognise a retry and return the existing reservation.
+    private String externalRef;
 }

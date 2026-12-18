@@ -20,4 +20,5 @@ public class PickupOrderResponse {
     private List<PickupOrderItemResponse> items;
     private String notes;
     private LocalDateTime createdAt;
+    private String posSyncStatus;
 }

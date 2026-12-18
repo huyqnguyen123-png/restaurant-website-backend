@@ -2,6 +2,7 @@ package com.restaurantwebsite.backend.controller;
 
 import com.restaurantwebsite.backend.dto.CreatePickupOrderRequest;
 import com.restaurantwebsite.backend.dto.PickupOrderResponse;
+import com.restaurantwebsite.backend.service.PosSyncService;
 import com.restaurantwebsite.backend.service.PickupOrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,10 +18,15 @@ import java.util.List;
 public class PickupOrderController {
 
     private final PickupOrderService pickupOrderService;
+    private final PosSyncService posSyncService;
 
     @PostMapping
     public ResponseEntity<PickupOrderResponse> create(@Valid @RequestBody CreatePickupOrderRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(pickupOrderService.create(request));
+        PickupOrderResponse created = pickupOrderService.create(request);
+        // After the save is committed, so a POS failure never loses the
+        // customer's order — PosSyncService retries it later.
+        posSyncService.syncPickupOrder(created.getId());
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping
