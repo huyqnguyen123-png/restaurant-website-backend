@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "pos.backend.url",
+      "type": "java.lang.String",
+      "description": "Base URL of the POS backend API that orders and reservations are forwarded to."
+    },
+    {
+      "name": "ratelimit.max-requests",
+      "type": "java.lang.Integer",
+      "description": "How many successful orders/reservations one IP address may submit per window."
+    },
+    {
+      "name": "ratelimit.window-minutes",
+      "type": "java.lang.Integer",
+      "description": "Length of the rate-limit window in minutes."
+    }
+  ]
+}
